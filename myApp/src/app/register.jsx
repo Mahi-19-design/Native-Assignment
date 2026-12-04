@@ -1,5 +1,7 @@
 import { View, Text , TextInput , Alert} from 'react-native'
 import {React,useState} from 'react'
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { router } from "expo-router";
 
 export default function register() {
     const [name , setName] = useState("");
@@ -13,9 +15,19 @@ export default function register() {
             return;
         }
         if(password !== confirmpassword){
-            Alert.alert("Password and confrim aint the same")
+            Alert.alert("Password and confrim aint the same");
+            return;
         }
 
+        const user = {
+            name , 
+            email:email.toLowerCase().trim,
+            password
+        }
+
+
+        await AsyncStorage.setItem("user" , JSON.stringify(user));
+        Alert.alert("Registeration Successful");
     }
   return (
     <View>
