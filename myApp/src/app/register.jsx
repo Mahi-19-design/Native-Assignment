@@ -27,7 +27,9 @@ export default function register() {
 
 
         await AsyncStorage.setItem("user" , JSON.stringify(user));
-        Alert.alert("Registeration Successful");
+        Alert.alert("Success","Registeration Successful");
+            router.push("/login");
+
     }
   return (
     <View>
